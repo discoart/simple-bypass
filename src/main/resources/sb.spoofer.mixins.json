@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "servers.endcraft.mixin.spoofer",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["mixin", "skipPartMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

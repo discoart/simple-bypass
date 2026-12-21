@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sb",
+  "version": "${version}",
+  "name": "Simple Bypass",
+  "environment": "client",
+  "entrypoints": {"client": ["servers.endcraft.main"]},
+  "mixins": [
+    "sb.skin.mixins.json",
+    "sb.spoofer.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21"
+  }
+}
