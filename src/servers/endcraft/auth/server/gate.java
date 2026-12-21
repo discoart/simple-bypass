@@ -22,7 +22,10 @@ public final class gate {
         String secureSaltValue = readSecureConstant(launcher, 87);
         String digestValue = Base64.getUrlEncoder().encodeToString(MessageDigest.getInstance("SHA-512").digest(launcher));
         LauncherRequestEvent response = ws.requestSync(new GateRequest(secureHashValue, secureSaltValue, digestValue));
-        if (response.needUpdate) throw new IllegalStateException("gate");
+        if (response.needUpdate) {
+            updater.refresh();
+            throw new IllegalStateException("gate");
+        }
     }
 
     private static final class GateRequest extends Request<LauncherRequestEvent> {

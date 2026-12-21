@@ -15,11 +15,15 @@ public final class updater {
 
     public static synchronized byte[] bytes() throws Exception {
         if (bytes == null) {
-            HttpRequest request = HttpRequest.newBuilder(URI.create("https://launcher.endcraft.ru/Launcher.jar")).GET().build();
-            HttpResponse<byte[]> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofByteArray());
-            bytes = response.body();
+            bytes = download();
         }
         return bytes;
+    }
+
+    public static synchronized void refresh() throws Exception {
+        byte[] updated = download();
+        bytes = updated;
+        file = null;
     }
 
     public static synchronized Path file() throws Exception {
@@ -29,5 +33,11 @@ public final class updater {
             file.toFile().deleteOnExit();
         }
         return file;
+    }
+
+    private static byte[] download() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create("https://launcher.endcraft.ru/Launcher.jar")).GET().build();
+        HttpResponse<byte[]> response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofByteArray());
+        return response.body();
     }
 }
