@@ -1,4 +1,4 @@
-package servers.endcraft.auth.client;
+package servers.endcraft.auth.client.mixins;
 
 import com.mojang.authlib.minecraft.MinecraftSessionService;
 import net.minecraft.client.Minecraft;

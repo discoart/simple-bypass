@@ -25,7 +25,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import servers.endcraft.auth.client.auth;
-import servers.endcraft.auth.client.mixin;
+import servers.endcraft.auth.client.mixins.mixin;
 import servers.endcraft.auth.client.reg;
 import servers.endcraft.modes.selector;
 import servers.endcraft.spoofer.metrics;
