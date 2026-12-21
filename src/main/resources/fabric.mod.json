@@ -7,7 +7,8 @@
   "entrypoints": {"client": ["servers.endcraft.main"]},
   "mixins": [
     "sb.skin.mixins.json",
-    "sb.spoofer.mixins.json"
+    "sb.spoofer.mixins.json",
+    "sb.auth.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.16.10",

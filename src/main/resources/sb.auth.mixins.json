@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "servers.endcraft.auth.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["mixin"],
+  "injectors": { "defaultRequire": 1 }
+}

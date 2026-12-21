@@ -28,13 +28,14 @@ sourceSets {
 			srcDir "src"
 			exclude "servers/endcraft/skin/mixin.java"
 			exclude "servers/endcraft/spoofer/mixin.java"
+			exclude "servers/endcraft/auth/client/mixin.java"
 			exclude "servers/endcraft/modes/selector.java", "servers/endcraft/main.java"
 		}
 	}
 	client {
 		java {
 			srcDir "src"
-			include "servers/endcraft/skin/mixin.java", "servers/endcraft/spoofer/mixin.java", "servers/endcraft/modes/selector.java", "servers/endcraft/main.java"
+			include "servers/endcraft/skin/mixin.java", "servers/endcraft/spoofer/mixin.java", "servers/endcraft/auth/client/mixin.java", "servers/endcraft/modes/selector.java", "servers/endcraft/main.java"
 		}
 	}
 }

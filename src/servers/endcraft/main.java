@@ -1,7 +1,6 @@
 package servers.endcraft;
 
 import java.awt.GridLayout;
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -11,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
+import com.mojang.authlib.minecraft.MinecraftSessionService;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -25,6 +25,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.User;
 import servers.endcraft.auth.client.auth;
+import servers.endcraft.auth.client.mixin;
 import servers.endcraft.auth.client.reg;
 import servers.endcraft.modes.selector;
 import servers.endcraft.spoofer.metrics;
@@ -184,20 +185,17 @@ public final class main implements ClientModInitializer {
 
     private static void setUser(auth.AuthResult result) throws Exception {
         Minecraft client = Minecraft.getInstance();
-        Field field = Minecraft.class.getDeclaredField("user");
-        field.setAccessible(true);
         User previous = client.getUser();
         User user = new User(result.username, UUID.fromString(result.uuid), result.accessToken,
                 Optional.empty(), Optional.empty(), previous.getType());
-        field.set(client, user);
+        ((mixin) (Object) client).setUser(user);
     }
 
     private static void redirectSessionService() throws Exception {
         Minecraft client = Minecraft.getInstance();
-        Field field = Minecraft.class.getDeclaredField("minecraftSessionService");
-        field.setAccessible(true);
-        Object original = field.get(client);
-        Class<?> service = findSessionService(field.getType());
+        mixin accessor = (mixin) (Object) client;
+        MinecraftSessionService original = accessor.getMinecraftSessionService();
+        Class<?> service = findSessionService(MinecraftSessionService.class);
         if (original == null || service == null || Proxy.isProxyClass(original.getClass())) return;
         Object replacement = Proxy.newProxyInstance(service.getClassLoader(), new Class<?>[]{service},
                 (proxy, method, args) -> {
@@ -211,7 +209,7 @@ public final class main implements ClientModInitializer {
                         throw e.getCause();
                     }
                 });
-        field.set(client, replacement);
+        accessor.setMinecraftSessionService((MinecraftSessionService) replacement);
     }
 
     private static Class<?> findSessionService(Class<?> type) {
